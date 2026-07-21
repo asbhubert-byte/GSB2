@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSB Etap II | Komańcza - Krynica-Zdrój</title>
+    <style>
+        :root {
+            --red-main: #dc2626;
+            --red-dark: #991b1b;
+            --red-light: #fee2e2;
+            --bg-light: #f8fafc;
+            --card-white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-main) 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            background: white;
+            color: var(--red-main);
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        header p {
+            color: var(--red-light);
+            font-size: 1.1rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -20px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* Menu nawigacyjne */
+        .nav-card {
+            background: var(--card-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .nav-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .nav-btn {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            color: var(--text-dark);
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--red-main);
+            color: var(--red-main);
+        }
+
+        .nav-btn.active {
+            background: var(--red-main);
+            color: white;
+            border-color: var(--red-dark);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .nav-btn.active span {
+            color: var(--red-light);
+        }
+
+        /* Karty etapów */
+        .stage-card {
+            background: var(--card-white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .stage-card.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--red-light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stage-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .stage-header h2 span {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--red-main);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .stage-badge {
+            background: var(--red-light);
+            color: var(--red-dark);
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        /* Statystyki */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .metric-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .metric-box label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .metric-box strong {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        /* Opisy */
+        .text-section h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            color: var(--red-dark);
+            letter-spacing: 0.5px;
+        }
+
+        .text-section p {
+            color: #334155;
+            font-size: 1rem;
+            margin: 0 0 25px 0;
+            text-align: justify;
+        }
+
+        /* Noclegi */
+        .accommodation-box {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            border-left: 5px solid var(--red-main);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .acc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #fca5a5;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .acc-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--red-dark);
+        }
+
+        .acc-price {
+            background: var(--red-main);
+            color: white;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .acc-details {
+            font-size: 0.9rem;
+            color: #7f1d1d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Przewodnik GSB <span>Etap II</span></h1>
+        <p>Przejście Beskidu Niskiego: Komańcza ➔ Krynica-Zdrój</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- NAWIGACJA ETAPÓW -->
+        <div class="nav-card">
+            <div class="nav-grid">
+                <button class="nav-btn active" onclick="showStage(1)">Dzień 1<span>29.5 km</span></button>
+                <button class="nav-btn" onclick="showStage(2)">Dzień 2<span>29.8 km</span></button>
+                <button class="nav-btn" onclick="showStage(3)">Dzień 3<span>23.4 km</span></button>
+                <button class="nav-btn" onclick="showStage(4)">Dzień 4<span>20.8 km</span></button>
+                <button class="nav-btn" onclick="showStage(5)">Dzień 5<span>30.2 km</span></button>
+            </div>
+        </div>
+
+        <!-- ETAP 1 -->
+        <div id="stage-1" class="stage-card active">
+            <div class="stage-header">
+                <h2>Komańcza ➔ SBN Wisłoczek<span>Wejście w pasmo Bukowicy</span></h2>
+                <span class="stage-badge">Dzień 1</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box"><label>Dystans</label><strong>29.5 km</strong></div>
+                <div class="metric-box"><label>Podejścia</label><strong style="color: #dc2626;">+715 m</strong></div>
+                <div class="metric-box"><label>Zejścia</label><strong style="color: #2563eb;">-645 m</strong></div>
+            </div>
+            <div class="text-section">
+                <h4>Przebieg trasy</h4>
+                <p>Czerwony szlak opuszcza Komańczę i kieruje się w serce Beskidu Niskiego. Trasa wiedzie przez Wahalowski Wierch na zalesiony grzbiet Bukowicy (740 m n.p.m.) z wybitną polaną widokową pod Tokarnią. Dalszy marsz prowadzi przez Przełęcz Przybyszów i Puławy Górne aż do doliny potoku w dawnej wsi Wisłoczek.</p>
+            </div>
+            <div class="accommodation-box">
+                <div class="acc-top">
+                    <span class="acc-title">⛺ Studencka Baza Namiotowa Wisłoczek (SKPB Rzeszów)</span>
+                    <span class="acc-price">ok. 15 - 25 zł / nocleg</span>
+                </div>
+                <div class="acc-details">Klimatyczna baza studencka położona tuż przy czerwonym szlaku i urokliwym wodospadzie. Nocleg we własnym namiocie lub w namiotach bazowych (wojskowych) na podestach.</div>
+            </div>
+        </div>
+
+        <!-- ETAP 2 -->
+        <div id="stage-2" class="stage-card">
+            <div class="stage-header">
+                <h2>SBN Wisłoczek ➔ Chyrowa<span>Przez Rymanów-Zdrój i Pustelnię św. Jana</span></h2>
+                <span class="stage-badge">Dzień 2</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box"><label>Dystans</label><strong>29.8 km</strong></div>
+                <div class="metric-box"><label>Podejścia</label><strong style="color: #dc2626;">+980 m</strong></div>
+                <div class="metric-box"><label>Zejścia</label><strong style="color: #2563eb;">-910 m</strong></div>
+            </div>
+            <div class="text-section">
+                <h4>Przebieg trasy</h4>
+                <p>Odcinek łączący uzdrowisko Rymanów-Zdrój, dolinę Jasiołki oraz Pustelnię św. Jana z Dukli na stoku Zaśpitka. Szlak schodzi do Nowej Wsi, przecina ruchliwą trasę koło Dukli i podejmuje podejście w pasmo Chyrowej (695 m n.p.m.), skąd schodzi bezpośrednio do kameralnej wsi Chyrowa.</p>
+            </div>
+            <div class="accommodation-box">
+                <div class="acc-top">
+                    <span class="acc-title">🏠 Pokoje Gościnne i Restauracja "U Schabińskiej" (Chyrowa-Ski)</span>
+                    <span class="acc-price">od 80 - 110 zł / łóżko</span>
+                </div>
+                <div class="acc-details">Komfortowy obiekt noclegowo-gastronomiczny usytuowany u stóp stacji narciarskiej w Chyrowej, tuż przy przebiegu czerwonego szlaku GSB.</div>
+            </div>
+        </div>
+
+        <!-- ETAP 3 -->
+        <div id="stage-3" class="stage-card">
+            <div class="stage-header">
+                <h2>Chyrowa ➔ Schronisko PTTK Bartne<span>Przez Magurski Park Narodowy</span></h2>
+                <span class="stage-badge">Dzień 3</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box"><label>Dystans</label><strong>23.4 km</strong></div>
+                <div class="metric-box"><label>Podejścia</label><strong style="color: #dc2626;">+910 m</strong></div>
+                <div class="metric-box"><label>Zejścia</label><strong style="color: #2563eb;">-740 m</strong></div>
+            </div>
+            <div class="text-section">
+                <h4>Przebieg trasy</h4>
+                <p>Wyjątkowo dziki etap wiodący przez obszar Magurskiego Parku Narodowego. Szlak przechodzi przez wieś Kąty, wspina się na dziką Kolaninę (705 m n.p.m.) oraz Świerzową (701 m n.p.m.), po czym dociera w rejon dawnej wsi łemkowskiej Bartne, gdzie usytuowane jest kultowe, drewniane schronisko.</p>
+            </div>
+            <div class="accommodation-box">
+                <div class="acc-top">
+                    <span class="acc-title">🏠 Bacówka PTTK w Bartnem</span>
+                    <span class="acc-price">od 65 - 80 zł / łóżko</span>
+                </div>
+                <div class="acc-details">Schronisko turystyczne PTTK o klasycznej drewnianej architekturze, położone bezpośrednio przy szlaku GSB na skraju Magurskiego Parku Narodowego.</div>
+            </div>
+        </div>
+
+        <!-- ETAP 4 -->
+        <div id="stage-4" class="stage-card">
+            <div class="stage-header">
+                <h2>Schronisko Bartne ➔ Ropki<span>Przez Wołowiec i Rotundę</span></h2>
+                <span class="stage-badge">Dzień 4</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box"><label>Dystans</label><strong>20.8 km</strong></div>
+                <div class="metric-box"><label>Podejścia</label><strong style="color: #dc2626;">+720 m</strong></div>
+                <div class="metric-box"><label>Zejścia</label><strong style="color: #2563eb;">-830 m</strong></div>
+            </div>
+            <div class="text-section">
+                <h4>Przebieg trasy</h4>
+                <p>Etap przesycony historią Łemkowszczyzny. Trasa mija dawną wieś Wołowiec, zdobywa szczyt Rotunda (771 m n.p.m.) ze słynnym zabytkowym cmentarzem wojennym nr 51 z I wojny światowej projektu Dušana Jurkoviča, przechodzi przez Zdynię i Regietów, po czym dociera do urokliwej, cichej doliny wsi Ropki.</p>
+            </div>
+            <div class="accommodation-box">
+                <div class="acc-top">
+                    <span class="acc-title">🏠 Pensjonat / Siedlisko "Beskid Masala" w Ropkach</span>
+                    <span class="acc-price">od 90 - 130 zł / łóżko</span>
+                </div>
+                <div class="acc-details">Klimatyczny dom gościnny w Ropkach, słynący z wyjątkowej gościnności i doskonałej kuchni. Znajduje się w bliskim sąsiedztwie czerwonego szlaku.</div>
+            </div>
+        </div>
+
+        <!-- ETAP 5 -->
+        <div id="stage-5" class="stage-card">
+            <div class="stage-header">
+                <h2>Ropki ➔ Krynica-Zdrój<span>Przez Hańczową, Kozie Żebro i Mochnaczkę</span></h2>
+                <span class="stage-badge">Dzień 5</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-box"><label>Dystans</label><strong>30.2 km</strong></div>
+                <div class="metric-box"><label>Podejścia</label><strong style="color: #dc2626;">+1120 m</strong></div>
+                <div class="metric-box"><label>Zejścia</label><strong style="color: #2563eb;">-1080 m</strong></div>
+            </div>
+            <div class="text-section">
+                <h4>Przebieg trasy</h4>
+                <p>Ostatni, długi etap zamykający przejście Beskidu Niskiego. Szlak schodzi do Hańczowej, po czym zmusza do stromego podejścia na Kozie Żebro (847 m n.p.m.). Dalej trasa mija Izby, podchodzi stromo na Huzary (864 m n.p.m.) i schodzi uroczyście do centrum uzdrowiska Krynica-Zdrój, stanowiąc bramę w Beskid Sądecki.</p>
+            </div>
+            <div class="accommodation-box">
+                <div class="acc-top">
+                    <span class="acc-title">🏠 Schroniska, Hostele i Kwatery w Krynicy-Zdroju</span>
+                    <span class="acc-price">od 70 - 110 zł / łóżko</span>
+                </div>
+                <div class="acc-details">Bogata baza noclegowa w centrum Krynicy-Zdroju (m.in. PTTK, prywatne kwatery i pensjonaty) zlokalizowana tuż przy szlaku GSB.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showStage(stageNum) {
+            document.querySelectorAll('.stage-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`stage-${stageNum}`).classList.add('active');
+            document.querySelectorAll('.nav-btn')[stageNum - 1].classList.add('active');
+        }
+    </script>
+</body>
+</html>
